@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["all", "offense", "defense", "mobility", "utility"],
+      "description": "Filter available upgrades by category."
+    }
+  }
+}

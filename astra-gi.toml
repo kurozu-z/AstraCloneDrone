@@ -1,0 +1,103 @@
+schema = 1
+# What Astra installs from this repository's release (astra-gi.zip, laid out by tools/make-astra-gi.sh).
+# The contract: docs/GAME-INTEGRATION-MANIFEST.md in https://github.com/mihailinl/astra-bepinex
+
+[integration]                      # metadata: shown to the player, never acted on
+id = "kurozu-z.clonedrone"
+name = "Astra for Clone Drone in the Danger Zone"
+version = "0.1.0"                  # = <Version> in AstraCloneDrone.csproj and version in astra-item.toml
+authors = ["kurozu-z"]
+license = "MIT"                    # = LICENSE
+repo = "https://github.com/kurozu-z/AstraCloneDrone"
+
+[integration.loader]
+proxies = ["winhttp.dll"]
+
+[integration.capabilities]
+companion = ["presentation"]
+
+[integration.link]
+context = "astra/context.json"
+shares_other_players = false
+skill = "astra/SKILL.md"
+
+[[integration.link.tools]]
+name = "come_here"
+description = "Walk Astra closer to the player in the arena or upgrade room"
+params = "astra/tools/empty_params.json"
+result = "astra/tools/come_here.result.json"
+danger = "low"
+companion = true
+
+[[integration.link.tools]]
+name = "get_level_overview"
+description = "Read current mode, level id, difficulty tier, next tier, and grouped threats"
+params = "astra/tools/empty_params.json"
+result = "astra/tools/get_level_overview.result.json"
+danger = "low"
+
+[[integration.link.tools]]
+name = "get_level_enemies"
+description = "Read enemy composition for the current level or active arena"
+params = "astra/tools/empty_params.json"
+result = "astra/tools/get_level_enemies.result.json"
+danger = "low"
+
+[[integration.link.tools]]
+name = "get_build_summary"
+description = "Read the player's owned upgrades, skill points, clones, and limb/armor damage"
+params = "astra/tools/empty_params.json"
+result = "astra/tools/get_build_summary.result.json"
+danger = "low"
+
+[[integration.link.tools]]
+name = "get_available_upgrades"
+description = "List currently unlockable upgrades and their skill point costs"
+params = "astra/tools/get_available_upgrades.json"
+result = "astra/tools/get_available_upgrades.result.json"
+danger = "low"
+
+[[integration.link.events]]
+name = "goal_reached"
+data = "astra/events/goal_reached.json"
+speaks = true
+
+[[integration.link.events]]
+name = "player_died"
+data = "astra/events/player_died.json"
+
+[target]                           # which game
+steam_appid = 597170
+exe = "Clone Drone in the Danger Zone.exe"
+platforms = ["windows-x64", "linux-proton"]
+anti_cheat = "none"                # Astra refuses anything else
+
+# Into the PROFILE (Astra's own folder for this game; never the game folder).
+[[files]]
+from = "BepInEx/core/**"
+to = "${profile}/BepInEx/core/"
+
+[[files]]
+from = "BepInEx/plugins/**"
+to = "${profile}/BepInEx/plugins/"
+
+# Beside the game's exe — the only files that touch the game folder.
+[[game_files]]
+from = "winhttp.dll"
+to = "${game}/winhttp.dll"
+sha256 = "8c6cdbc38836dee87e3368f5de1994d7c0ccebf29e4ce7aba3c0981f9375412c"
+
+[[game_files]]
+from = "doorstop_config.ini"
+to = "${game}/doorstop_config.ini"
+
+[launch]
+args = ["--doorstop-enabled", "true",
+        "--doorstop-target-assembly", "${profile}/BepInEx/core/BepInEx.Preloader.dll"]
+proton_dll_overrides = { winhttp = "native,builtin" }
+
+# INI keys set at every Play, inside the profile only.
+[[config_writes]]
+file = "${profile}/BepInEx/config/astra.unity-foundation.cfg"
+section = "Connection"
+set = { Port = "${bridge_port}", Token = "${bridge_token}" }

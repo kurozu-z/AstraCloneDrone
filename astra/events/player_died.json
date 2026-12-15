@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["level_id", "clones_left"],
+  "properties": {
+    "level_id": { "type": "string", "maxLength": 64 },
+    "clones_left": { "type": "integer", "minimum": 0 }
+  }
+}

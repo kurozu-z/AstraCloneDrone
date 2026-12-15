@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phase",
+    "mode",
+    "level_id",
+    "tier",
+    "skill_points",
+    "clones_left",
+    "upgrade_ui_open",
+    "enemies_alive"
+  ],
+  "properties": {
+    "phase": {
+      "type": "string",
+      "enum": ["title", "upgrade_room", "combat", "dead", "victory", "cutscene"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["story", "endless", "challenge", "coop", "twitch", "pvp", "editor", "other"]
+    },
+    "level_id": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["none", "bronze", "silver", "gold", "diamond", "titanium", "uranium", "insanium", "debug"]
+    },
+    "skill_points": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "clones_left": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "upgrade_ui_open": {
+      "type": "boolean"
+    },
+    "enemies_alive": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

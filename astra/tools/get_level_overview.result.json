@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "level_id",
+    "tier",
+    "next_tier",
+    "levels_won",
+    "archers",
+    "melee_heavy",
+    "ranged_or_special"
+  ],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["story", "endless", "challenge", "coop", "twitch", "pvp", "editor", "other"]
+    },
+    "level_id": { "type": "string", "maxLength": 64 },
+    "tier": {
+      "type": "string",
+      "enum": ["none", "bronze", "silver", "gold", "diamond", "titanium", "uranium", "insanium", "debug"]
+    },
+    "next_tier": {
+      "type": "string",
+      "enum": ["none", "bronze", "silver", "gold", "diamond", "titanium", "uranium", "insanium", "debug"]
+    },
+    "levels_won": { "type": "integer", "minimum": 0 },
+    "archers": { "type": "integer", "minimum": 0 },
+    "melee_heavy": { "type": "integer", "minimum": 0 },
+    "ranged_or_special": { "type": "integer", "minimum": 0 }
+  }
+}

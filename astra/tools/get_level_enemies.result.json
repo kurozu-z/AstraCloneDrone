@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "total_enemies",
+    "armored_count",
+    "bow_enemies",
+    "sword_spear_enemies",
+    "hammer_enemies",
+    "jetpack_or_kick_enemies",
+    "boss_or_special"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": ["level_description", "living_arena", "none"]
+    },
+    "total_enemies": { "type": "integer", "minimum": 0 },
+    "armored_count": { "type": "integer", "minimum": 0 },
+    "bow_enemies": { "type": "integer", "minimum": 0 },
+    "sword_spear_enemies": { "type": "integer", "minimum": 0 },
+    "hammer_enemies": { "type": "integer", "minimum": 0 },
+    "jetpack_or_kick_enemies": { "type": "integer", "minimum": 0 },
+    "boss_or_special": { "type": "string", "maxLength": 64 }
+  }
+}

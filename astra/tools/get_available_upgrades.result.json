@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill_points",
+    "upgrade_ui_open",
+    "affordable_count",
+    "best_picks",
+    "offense_ready",
+    "defense_ready",
+    "mobility_ready",
+    "utility_ready"
+  ],
+  "properties": {
+    "skill_points": { "type": "integer", "minimum": 0 },
+    "upgrade_ui_open": { "type": "boolean" },
+    "affordable_count": { "type": "integer", "minimum": 0 },
+    "best_picks": { "type": "string", "maxLength": 64 },
+    "offense_ready": { "type": "string", "maxLength": 64 },
+    "defense_ready": { "type": "string", "maxLength": 64 },
+    "mobility_ready": { "type": "string", "maxLength": 64 },
+    "utility_ready": { "type": "string", "maxLength": 64 }
+  }
+}

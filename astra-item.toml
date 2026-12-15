@@ -1,0 +1,13 @@
+# The Astra marketplace manifest for this integration (PROPOSED schema: the marketplace's kinds land
+# after the current registry wave; until then this file documents what the item is).
+id = "kurozu-z.clonedrone"
+kind = "game-integration"
+version = "0.1.0"
+name = "Astra for Clone Drone in the Danger Zone"
+requires = [{ id = "astra.unity-foundation", range = ">=0.11.2, <1" }]   # = AstraVersion in the .csproj
+
+[target]
+game = { steam_appid = 597170, product = "Clone Drone in the Danger Zone" }
+runtime = "unity-mono"
+loader = "bepinex5"
+platforms = ["windows"]   # the game's build; "windows" covers Proton
